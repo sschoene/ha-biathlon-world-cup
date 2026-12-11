@@ -35,7 +35,9 @@ Unter **Einstellungen → Geräte & Dienste → IBU Biathlon → Konfigurieren**
 | Selects **Season**, **Event**, **Race**, **Standings table** | Historie, Veranstaltung, Rennen und Wertung wählen |
 | Selects **Results page**, **Standings page** | Tabellen mit 15 Zeilen pro Seite durchblättern |
 
-Wähle zuerst Saison, dann Veranstaltung und Rennen beziehungsweise Wertung. Historische Daten werden erst nach Auswahl geladen. Home Assistant erzeugt Entity-IDs aus den übersetzten Namen und der Server-Sprache. Die IDs in den folgenden Beispielen sind daher Vorschläge: **Prüfe die tatsächlichen IDs unter Einstellungen → Geräte & Dienste → Entitäten und ersetze sie im YAML, falls sie abweichen.**
+Wähle zuerst Saison, dann Veranstaltung und Rennen beziehungsweise Wertung. Historische Daten werden erst nach Auswahl geladen. Neue Entitäten erhalten sprachunabhängige ID-Vorschläge wie `sensor.ibu_biathlon_schedule_current`; die Anzeigenamen bleiben übersetzt. Home Assistant kann bei bereits vergebenen IDs einen Suffix hinzufügen und erlaubt eigene Umbenennungen.
+
+**Bei einer bestehenden Installation bleiben die bisherigen Entity-IDs unverändert**, damit bestehende Dashboards und Automationen weiter funktionieren. Für die Beispiele unten kannst du in **Einstellungen → Geräte & Dienste → Entitäten** die Entity-ID jeder benötigten Entität manuell auf die im Beispiel angegebene ID ändern oder die Beispiele an deine vorhandenen IDs anpassen. Eine Änderung der Entity-ID kann bestehende Verweise betreffen.
 
 ### Dashboard-Beispiele
 
@@ -47,7 +49,7 @@ Die Karten verwenden ausschließlich native Lovelace-Karten. Füge sie über **D
 type: markdown
 title: Biathlon - nächstes Rennen
 content: |
-  {% set next = 'sensor.next_race' %}
+  {% set next = 'sensor.ibu_biathlon_next_race' %}
   {% set start = state_attr(next, 'start_time') %}
   {% if states(next) in ['unknown', 'unavailable'] %}
   Für die aktuelle Saison ist derzeit kein nächstes Rennen bekannt.
@@ -58,7 +60,7 @@ content: |
   Start: {{ as_local(as_datetime(start)).strftime('%a %d.%m.%Y %H:%M') }}
   {% endif %}
 
-  {% set schedule = 'sensor.current_season_schedule' %}
+  {% set schedule = 'sensor.ibu_biathlon_schedule_current' %}
   {% set races = state_attr(schedule, 'upcoming_races') or [] %}
   {% if races %}
   **Weitere Termine**
@@ -75,7 +77,7 @@ content: |
 type: markdown
 title: Letzte Rennen und Podien
 content: |
-  {% set schedule = 'sensor.current_season_schedule' %}
+  {% set schedule = 'sensor.ibu_biathlon_schedule_current' %}
   {% set races = state_attr(schedule, 'completed_races') or [] %}
   {% for race in races[:5] %}
   **{{ race.location }} — {{ race.discipline }} {{ race.category }}**
@@ -93,8 +95,8 @@ type: markdown
 title: Aktuelle Ergebnisse
 content: |
   {% for entity, label in [
-    ('sensor.latest_men_s_result', 'Herren'),
-    ('sensor.latest_women_s_result', 'Damen')
+    ('sensor.ibu_biathlon_last_result_men', 'Herren'),
+    ('sensor.ibu_biathlon_last_result_women', 'Damen')
   ] %}
   {% set rows = state_attr(entity, 'results') or [] %}
   **{{ label }} — {{ states(entity) }}**
@@ -120,19 +122,19 @@ Die Select-Karte steuert die Ergebnis- und Wertungssensoren. Wechsle Saison, Ver
 type: entities
 title: Biathlon - Auswahl
 entities:
-  - entity: select.season
-  - entity: select.event
-  - entity: select.race
-  - entity: select.results_page
-  - entity: select.standings_table
-  - entity: select.standings_page
+  - entity: select.ibu_biathlon_season
+  - entity: select.ibu_biathlon_event
+  - entity: select.ibu_biathlon_race
+  - entity: select.ibu_biathlon_results_page
+  - entity: select.ibu_biathlon_cup
+  - entity: select.ibu_biathlon_standings_page
 ```
 
 ```yaml
 type: markdown
 title: Ausgewählte Rennergebnisse
 content: |
-  {% set entity = 'sensor.selected_race_results' %}
+  {% set entity = 'sensor.ibu_biathlon_selected_race_results' %}
   **Seite {{ state_attr(entity, 'page') }} / {{ state_attr(entity, 'pages') }}**
 
   {% for row in state_attr(entity, 'results') or [] %}
@@ -144,13 +146,13 @@ content: |
   {% endif %}
 ```
 
-Du kannst dieselbe Ansicht für die gewählte Wertung verwenden, indem du `sensor.selected_race_results` durch `sensor.selected_standings` ersetzt und im Template `standings` statt `results` sowie `name`, `nat`, `score` und `diff` verwendest.
+Du kannst dieselbe Ansicht für die gewählte Wertung verwenden, indem du `sensor.ibu_biathlon_selected_race_results` durch `sensor.ibu_biathlon_selected_standings` ersetzt und im Template `standings` statt `results` sowie `name`, `nat`, `score` und `diff` verwendest.
 
 ```yaml
 type: markdown
 title: Gewählte Wertung
 content: |
-  {% set entity = 'sensor.selected_standings' %}
+  {% set entity = 'sensor.ibu_biathlon_selected_standings' %}
   **{{ state_attr(entity, 'cup_name') }} — Seite {{ state_attr(entity, 'page') }} / {{ state_attr(entity, 'pages') }}**
   {% for row in state_attr(entity, 'standings') or [] %}
   {{ row.rank or '-' }}. {{ row.name }} ({{ row.nat }}) — {{ row.score or '-' }} Punkte{% if row.diff %} · {{ row.diff }}{% endif %}
@@ -168,7 +170,7 @@ content: |
 
 Install the integration from HACS by adding `sschoene/ha-biathlon-world-cup` as a custom repository of type **Integration**, then restart Home Assistant and add **IBU Biathlon** from **Settings → Devices & services**. The public API key is discovered automatically; no key is entered or stored in the configuration.
 
-The options configure comma-separated three-letter favorite nation codes and the number of top result rows (1–25, default 15). Use the Season, Event, Race, and Standings table selectors to browse current or historical data. Result and standings tables are paginated in groups of 15 rows. The YAML examples use illustrative English-style entity IDs; replace them with the IDs shown in your Home Assistant entity registry if your server language or entity customizations produce different IDs.
+The options configure comma-separated three-letter favorite nation codes and the number of top result rows (1–25, default 15). Use the Season, Event, Race, and Standings table selectors to browse current or historical data. Result and standings tables are paginated in groups of 15 rows. New entities are suggested with language-independent IDs as used in the YAML examples. Existing entity IDs remain unchanged; rename them in Home Assistant or adjust the examples. Home Assistant may append a suffix when an ID is already in use.
 
 The integration polls hourly near scheduled events and every six hours outside that window. It does not promise live results. The IBU service is unofficial and may change; sensor attributes are compacted to stay within Home Assistant's 16 KiB recorder limit.
 

@@ -33,6 +33,8 @@ def install_sensor_test_doubles():
     components.__path__ = []
     sensor = types.ModuleType("homeassistant.components.sensor")
     sensor.SensorEntity = type("SensorEntity", (), {})
+    select = types.ModuleType("homeassistant.components.select")
+    select.SelectEntity = type("SelectEntity", (), {})
 
     exceptions = types.ModuleType("homeassistant.exceptions")
 
@@ -85,6 +87,7 @@ def install_sensor_test_doubles():
         {
             "homeassistant.components": components,
             "homeassistant.components.sensor": sensor,
+            "homeassistant.components.select": select,
             "homeassistant.exceptions": exceptions,
             "homeassistant.helpers.entity_platform": entity_platform,
             "homeassistant.helpers.update_coordinator": update_coordinator,
@@ -97,11 +100,18 @@ def install_sensor_test_doubles():
 try:
     import homeassistant.components.sensor  # noqa: F401
 except ModuleNotFoundError:
+    HAS_HOME_ASSISTANT = False
     install_sensor_test_doubles()
+else:
+    HAS_HOME_ASSISTANT = True
 
 from custom_components.ibu_biathlon.sensor import (  # noqa: E402
     MAX_SENSOR_ATTRIBUTE_BYTES,
     _fit_list_attributes,
+    async_setup_entry as setup_sensors,
+)
+from custom_components.ibu_biathlon.select import (  # noqa: E402
+    async_setup_entry as setup_selects,
 )
 
 
@@ -129,6 +139,31 @@ class SensorAttributeTests(unittest.TestCase):
             self.assertRaises(HomeAssistantError),
         ):
             _fit_list_attributes({"description": "x" * 20_000}, ("results",))
+
+
+@unittest.skipIf(HAS_HOME_ASSISTANT, "These tests use Home Assistant test doubles.")
+class EntityIdTests(unittest.IsolatedAsyncioTestCase):
+    async def test_platforms_suggest_language_independent_ids(self):
+        entry = types.SimpleNamespace(entry_id="entry")
+        hass = types.SimpleNamespace(data={"ibu_biathlon": {"entry": object()}})
+        sensors = []
+        selects = []
+        await setup_sensors(hass, entry, sensors.extend)
+        await setup_selects(hass, entry, selects.extend)
+
+        self.assertEqual(len(sensors), 7)
+        self.assertEqual(len(selects), 6)
+        for domain, entities in (("sensor", sensors), ("select", selects)):
+            self.assertEqual(len({entity.entity_id for entity in entities}), len(entities))
+            for entity in entities:
+                self.assertEqual(
+                    entity.entity_id,
+                    f"{domain}.ibu_biathlon_{entity._attr_translation_key}",
+                )
+                self.assertEqual(
+                    entity._attr_unique_id,
+                    f"entry_{entity._attr_translation_key}",
+                )
 
 
 if __name__ == "__main__":
