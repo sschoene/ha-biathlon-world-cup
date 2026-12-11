@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IBU Biathlon",
+        "description": "Verbindung zur Datenquelle der IBU-Biathlon-Ergebnisse herstellen."
+      }
+    },
+    "error": {
+      "cannot_connect": "Verbindung zum IBU-Dienst oder Überprüfung des API-Zugriffs fehlgeschlagen."
+    },
+    "abort": {
+      "already_configured": "IBU Biathlon ist bereits eingerichtet."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Anzeigeoptionen",
+        "description": "Lieblingsnationen und Anzahl der Top-Ergebnisse festlegen.",
+        "data": {
+          "favorite_nations": "Nationen-Codes (durch Kommas getrennt)",
+          "top_results": "Anzahl der Top-Ergebnisse"
+        },
+        "data_description": {
+          "favorite_nations": "Drei-Buchstaben-Codes verwenden, zum Beispiel NOR,SWE,GER.",
+          "top_results": "Anzahl der führenden Ergebniszeilen in Ergebnissensoren."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_race": {"name": "Nächstes Rennen"},
+      "schedule_current": {"name": "Weltcup-Kalender der aktuellen Saison"},
+      "last_result_men": {"name": "Letztes Herrenergebnis"},
+      "last_result_women": {"name": "Letztes Damenergebnis"},
+      "selected_event_schedule": {"name": "Rennkalender der gewählten Veranstaltung"},
+      "selected_race_results": {"name": "Ergebnisse des gewählten Rennens"},
+      "selected_standings": {"name": "Gewählte Wertung"}
+    },
+    "select": {
+      "season": {"name": "Saison"},
+      "event": {"name": "Veranstaltung"},
+      "race": {"name": "Rennen"},
+      "cup": {"name": "Wertung"},
+      "results_page": {"name": "Ergebnisseite"},
+      "standings_page": {"name": "Wertungsseite"}
+    }
+  }
+}

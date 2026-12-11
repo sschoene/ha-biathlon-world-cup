@@ -1,0 +1,12 @@
+{
+  "domain": "ibu_biathlon",
+  "name": "IBU Biathlon",
+  "codeowners": [],
+  "config_flow": true,
+  "documentation": "https://github.com/sschoene/ha-biathlon-world-cup#readme",
+  "issue_tracker": "https://github.com/sschoene/ha-biathlon-world-cup/issues",
+  "integration_type": "service",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0"
+}

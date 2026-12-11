@@ -1,0 +1,51 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IBU Biathlon",
+        "description": "Connect to the IBU Biathlon results data source."
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the IBU service or validate API access."
+    },
+    "abort": {
+      "already_configured": "IBU Biathlon is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Display options",
+        "description": "Choose favorite nations and the number of top results.",
+        "data": {
+          "favorite_nations": "Favorite nation codes (comma-separated)",
+          "top_results": "Number of top results"
+        },
+        "data_description": {
+          "favorite_nations": "Use three-letter codes such as NOR,SWE,GER.",
+          "top_results": "The number of leading result rows shown by result sensors."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "next_race": {"name": "Next race"},
+      "schedule_current": {"name": "Current season schedule"},
+      "last_result_men": {"name": "Latest men's result"},
+      "last_result_women": {"name": "Latest women's result"},
+      "selected_event_schedule": {"name": "Selected event schedule"},
+      "selected_race_results": {"name": "Selected race results"},
+      "selected_standings": {"name": "Selected standings"}
+    },
+    "select": {
+      "season": {"name": "Season"},
+      "event": {"name": "Event"},
+      "race": {"name": "Race"},
+      "cup": {"name": "Standings table"},
+      "results_page": {"name": "Results page"},
+      "standings_page": {"name": "Standings page"}
+    }
+  }
+}

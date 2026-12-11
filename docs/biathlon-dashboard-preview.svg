@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540" role="img" aria-labelledby="title description">
+  <title id="title">IBU Biathlon dashboard preview</title>
+  <desc id="description">A dark Home Assistant dashboard with next race, season schedule, and result table cards.</desc>
+  <rect width="1200" height="540" rx="28" fill="#111827"/>
+  <text x="52" y="58" fill="#f9fafb" font-family="Arial, sans-serif" font-size="28" font-weight="700">IBU BIATHLON</text>
+  <text x="52" y="88" fill="#9ca3af" font-family="Arial, sans-serif" font-size="15">Native Home Assistant dashboard cards</text>
+  <rect x="48" y="116" width="500" height="158" rx="18" fill="#1f2937"/>
+  <text x="76" y="154" fill="#93c5fd" font-family="Arial, sans-serif" font-size="15" font-weight="700">NEXT RACE</text>
+  <text x="76" y="190" fill="#f9fafb" font-family="Arial, sans-serif" font-size="25" font-weight="700">Hochfilzen - Sprint Women</text>
+  <text x="76" y="225" fill="#d1d5db" font-family="Arial, sans-serif" font-size="17">Saturday, 13:15 · Starts in 18 hours</text>
+  <text x="76" y="252" fill="#9ca3af" font-family="Arial, sans-serif" font-size="14">Local start time · countdown · status</text>
+  <rect x="572" y="116" width="580" height="158" rx="18" fill="#1f2937"/>
+  <text x="600" y="154" fill="#93c5fd" font-family="Arial, sans-serif" font-size="15" font-weight="700">UPCOMING</text>
+  <text x="600" y="190" fill="#f9fafb" font-family="Arial, sans-serif" font-size="17">13 Dec 13:15  Sprint Women</text>
+  <text x="600" y="222" fill="#f9fafb" font-family="Arial, sans-serif" font-size="17">13 Dec 15:45  Sprint Men</text>
+  <text x="600" y="254" fill="#f9fafb" font-family="Arial, sans-serif" font-size="17">14 Dec 12:00  Pursuit Women</text>
+  <rect x="48" y="298" width="1104" height="194" rx="18" fill="#1f2937"/>
+  <text x="76" y="338" fill="#93c5fd" font-family="Arial, sans-serif" font-size="15" font-weight="700">SELECTED RACE RESULTS</text>
+  <text x="76" y="378" fill="#9ca3af" font-family="Arial, sans-serif" font-size="14">RANK</text>
+  <text x="180" y="378" fill="#9ca3af" font-family="Arial, sans-serif" font-size="14">ATHLETE</text>
+  <text x="550" y="378" fill="#9ca3af" font-family="Arial, sans-serif" font-size="14">NATION</text>
+  <text x="720" y="378" fill="#9ca3af" font-family="Arial, sans-serif" font-size="14">TIME</text>
+  <text x="920" y="378" fill="#9ca3af" font-family="Arial, sans-serif" font-size="14">SHOOTING</text>
+  <path d="M76 394h1048M76 434h1048M76 474h1048" stroke="#374151" stroke-width="1"/>
+  <text x="76" y="421" fill="#f9fafb" font-family="Arial, sans-serif" font-size="16">1</text>
+  <text x="180" y="421" fill="#f9fafb" font-family="Arial, sans-serif" font-size="16">Athlete name</text>
+  <text x="550" y="421" fill="#f9fafb" font-family="Arial, sans-serif" font-size="16">NOR</text>
+  <text x="720" y="421" fill="#f9fafb" font-family="Arial, sans-serif" font-size="16">20:14.2</text>
+  <text x="920" y="421" fill="#f9fafb" font-family="Arial, sans-serif" font-size="16">0+1+0+0</text>
+  <text x="76" y="461" fill="#d1d5db" font-family="Arial, sans-serif" font-size="15">2   Athlete name       SWE        +4.1        1+0+0+0</text>
+  <text x="76" y="502" fill="#6b7280" font-family="Arial, sans-serif" font-size="13">Schedule, results, standings, and history use built-in Home Assistant cards.</text>
+</svg>
