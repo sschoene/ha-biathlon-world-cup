@@ -174,6 +174,10 @@ The options configure comma-separated three-letter favorite nation codes and the
 
 The integration polls hourly near scheduled events and every six hours outside that window. It does not promise live results. The IBU service is unofficial and may change; sensor attributes are compacted to stay within Home Assistant's 16 KiB recorder limit.
 
+## License
+
+GNU General Public License, version 3. See [LICENSE](LICENSE).
+
 ## Development
 
 Run the offline test suite with:
