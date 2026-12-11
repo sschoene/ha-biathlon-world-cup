@@ -177,9 +177,10 @@ The integration polls hourly near scheduled events and every six hours outside t
 Run the offline test suite with:
 
 ```sh
+python -m pip install probatio==0.13.0
 python -m unittest discover -s tests -v
 ```
 
-GitHub Actions runs the unit tests, HACS validation, and Home Assistant `hassfest` checks on pushes and pull requests.
+Probatio is needed for the options-form serialization tests; without it those tests are skipped. GitHub Actions runs the unit tests, HACS validation, and Home Assistant `hassfest` checks on pushes and pull requests.
 
 Before submitting the repository to the HACS catalog, set a repository description, add relevant topics such as `home-assistant`, `hacs`, and `biathlon`, and make sure GitHub Issues are enabled. These repository settings are checked remotely and cannot be configured from the integration files.

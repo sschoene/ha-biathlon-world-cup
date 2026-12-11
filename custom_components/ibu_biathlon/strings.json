@@ -14,6 +14,9 @@
     }
   },
   "options": {
+    "error": {
+      "invalid_favorite_nations": "Enter comma-separated three-letter nation codes."
+    },
     "step": {
       "init": {
         "title": "Display options",

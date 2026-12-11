@@ -72,22 +72,32 @@ class IbuBiathlonOptionsFlow(OptionsFlowWithReload):
         self, user_input: dict[str, Any] | None = None
     ) -> ConfigFlowResult:
         """Save integration display options."""
+        errors: dict[str, str] = {}
         if user_input is not None:
-            return self.async_create_entry(title="", data=user_input)
+            try:
+                nations = _normalize_favorite_nations(
+                    user_input.get(CONF_FAVORITE_NATIONS, "")
+                )
+            except vol.Invalid:
+                errors[CONF_FAVORITE_NATIONS] = "invalid_favorite_nations"
+            else:
+                return self.async_create_entry(
+                    title="",
+                    data={**user_input, CONF_FAVORITE_NATIONS: nations},
+                )
 
+        options = user_input if user_input is not None else self.config_entry.options
         schema = vol.Schema(
             {
                 vol.Optional(
                     CONF_FAVORITE_NATIONS,
-                    default=self.config_entry.options.get(
-                        CONF_FAVORITE_NATIONS, ""
-                    ),
-                ): vol.All(str, _normalize_favorite_nations),
+                    default=options.get(CONF_FAVORITE_NATIONS, ""),
+                ): str,
                 vol.Optional(
                     CONF_TOP_RESULTS,
-                    default=self.config_entry.options.get(CONF_TOP_RESULTS, 15),
+                    default=options.get(CONF_TOP_RESULTS, 15),
                 ): vol.All(vol.Coerce(int), vol.Range(min=1, max=25)),
             }
         )
-        return self.async_show_form(step_id="init", data_schema=schema)
+        return self.async_show_form(step_id="init", data_schema=schema, errors=errors)
 

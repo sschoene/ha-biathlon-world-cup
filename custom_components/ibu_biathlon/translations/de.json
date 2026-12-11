@@ -14,6 +14,9 @@
     }
   },
   "options": {
+    "error": {
+      "invalid_favorite_nations": "Bitte durch Kommas getrennte Nationen-Codes mit jeweils drei Buchstaben eingeben."
+    },
     "step": {
       "init": {
         "title": "Anzeigeoptionen",
