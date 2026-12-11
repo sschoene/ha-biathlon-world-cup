@@ -39,6 +39,21 @@ Wähle zuerst Saison, dann Veranstaltung und Rennen beziehungsweise Wertung. His
 
 **Bei einer bestehenden Installation bleiben die bisherigen Entity-IDs unverändert**, damit bestehende Dashboards und Automationen weiter funktionieren. Für die Beispiele unten kannst du in **Einstellungen → Geräte & Dienste → Entitäten** die Entity-ID jeder benötigten Entität manuell auf die im Beispiel angegebene ID ändern oder die Beispiele an deine vorhandenen IDs anpassen. Eine Änderung der Entity-ID kann bestehende Verweise betreffen.
 
+### Recorder
+
+Die Sensorattribute können umfangreich sein. Wenn du ihren Verlauf nicht benötigst, kannst du die Sensoren in der `configuration.yaml` vom [Recorder](https://www.home-assistant.io/integrations/recorder/#configure-filter) ausschließen:
+
+```yaml
+recorder:
+  exclude:
+    entity_globs:
+      - sensor.ibu_biathlon_*
+```
+
+Ist `recorder:` bereits konfiguriert, ergänze den Eintrag dort, statt einen zweiten `recorder:`-Abschnitt anzulegen. Prüfe bei bestehenden `include`-Filtern die [Filterreihenfolge](https://www.home-assistant.io/integrations/recorder/#configure-filter), da sie den Ausschluss beeinflussen können. Ältere oder umbenannte Sensoren mit anderen Entity-IDs erfasst das Muster nicht; ergänze ihre tatsächlichen IDs gegebenenfalls unter `exclude: entities:`.
+
+Starte Home Assistant nach der Änderung neu. Die aktuellen Sensorwerte und Dashboards bleiben verfügbar, aber neue Zustände der ausgeschlossenen Sensoren werden nicht mehr für den Verlauf aufgezeichnet. Bereits gespeicherte Daten werden dadurch nicht sofort gelöscht.
+
 ### Dashboard-Beispiele
 
 Die Karten verwenden ausschließlich native Lovelace-Karten. Füge sie über **Dashboard bearbeiten → Karte hinzufügen → Manuell** ein.
@@ -173,6 +188,8 @@ Install the integration from HACS by adding `sschoene/ha-biathlon-world-cup` as 
 The options configure comma-separated three-letter favorite nation codes and the number of top result rows (1–25, default 15). Use the Season, Event, Race, and Standings table selectors to browse current or historical data. Result and standings tables are paginated in groups of 15 rows. New entities are suggested with language-independent IDs as used in the YAML examples. Existing entity IDs remain unchanged; rename them in Home Assistant or adjust the examples. Home Assistant may append a suffix when an ID is already in use.
 
 The integration polls hourly near scheduled events and every six hours outside that window. It does not promise live results. The IBU service is unofficial and may change; sensor attributes are compacted to stay within Home Assistant's 16 KiB recorder limit.
+
+To avoid recording the potentially large sensor attributes, optionally exclude `sensor.ibu_biathlon_*` using the Recorder configuration above. Existing or renamed entities with different IDs must be excluded separately; existing Recorder include filters may affect the result. Restart Home Assistant after changing the configuration. Current values remain available, but excluded sensor states are no longer recorded in history.
 
 ## License
 
